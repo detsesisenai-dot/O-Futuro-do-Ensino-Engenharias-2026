@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Futuro do Ensino Superior & Engenharias 2026</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- React & ReactDOM (Core) -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel para compilação JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Lucide Vanilla (SOLUÇÃO PARA O ERRO FORWARD-REF) -->
+    <script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: #f5f5f7;
+            color: #1d1d1f;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // --- MOTOR NATIVO DE ÍCONES (À PROVA DE FALHAS) --- //
+        const createIcon = (name) => {
+            return React.forwardRef(({ size = 24, className = "", strokeWidth = 2, color = "currentColor", ...props }, ref) => {
+                // Tenta resgatar o SVG vetorial direto do Lucide puro
+                const iconDef = window.lucide && window.lucide[name];
+                
+                // Fallback de segurança se a internet falhar ou ícone não existir
+                if (!iconDef) return React.createElement('svg', { width: size, height: size, className, ref });
+                
+                const renderNode = (node, i) => {
+                    const [tag, attrs, children] = node;
+                    return React.createElement(tag, { ...attrs, key: i }, (children || []).map(renderNode));
+                };
+                
+                return React.createElement('svg', {
+                    ref,
+                    xmlns: "http://www.w3.org/2000/svg",
+                    width: size,
+                    height: size,
+                    viewBox: "0 0 24 24",
+                    fill: "none",
+                    stroke: color,
+                    strokeWidth: strokeWidth,
+                    strokeLinecap: "round",
+                    strokeLinejoin: "round",
+                    className,
+                    ...props
+                }, (iconDef[2] || []).map(renderNode));
+            });
+        };
+
+        // Instanciando todos os ícones necessários de forma segura
+        const TrendingDown = createIcon('TrendingDown');
+        const Cpu = createIcon('Cpu');
+        const Globe2 = createIcon('Globe'); 
+        const RefreshCw = createIcon('RefreshCw');
+        const GraduationCap = createIcon('GraduationCap');
+        const Building2 = createIcon('Building2');
+        const MonitorPlay = createIcon('MonitorPlay');
+        const Briefcase = createIcon('Briefcase');
+        const AlertTriangle = createIcon('AlertTriangle');
+        const BookOpen = createIcon('BookOpen');
+        const Users = createIcon('Users');
+        const ArrowRight = createIcon('ArrowRight');
+        const MapPin = createIcon('MapPin');
+        const Search = createIcon('Search');
+        const LineChart = createIcon('LineChart');
+        const ChevronDown = createIcon('ChevronDown');
+        const ChevronUp = createIcon('ChevronUp');
+        const Zap = createIcon('Zap');
+        const Target = createIcon('Target');
+        const ShieldAlert = createIcon('ShieldAlert');
+        const Network = createIcon('Network');
+        const Factory = createIcon('Factory');
+        const Microchip = createIcon('Microchip');
+        const Orbit = createIcon('Orbit');
+        const Leaf = createIcon('Leaf');
+        const Droplet = createIcon('Droplet');
+        const Award = createIcon('Award');
+        const BrainCircuit = createIcon('BrainCircuit');
+        const TestTube = createIcon('TestTube');
+
+        const ExpandableCard = ({ icon: Icon, title, subtitle, desc, insight, source, dark }) => {
+            const [isOpen, setIsOpen] = React.useState(false);
+            
+            return (
+                <div 
+                    onClick={() => setIsOpen(!isOpen)} 
+                    className={`relative cursor-pointer transition-all duration-500 rounded-[2rem] p-6 md:p-8 
+                    ${dark ? 'bg-[#1d1d1f] hover:bg-[#252528] border border-gray-800' : 'bg-white hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-transparent'} 
+                    group overflow-hidden`}
+                >
+                    <div className="flex justify-between items-start gap-4 z-10 relative">
+                        <div className="flex gap-5 items-start">
+                            <div className={`p-4 rounded-2xl shrink-0 transition-transform duration-500 group-hover:scale-110
+                                ${dark ? 'bg-[#333336] text-[#0071e3]' : 'bg-[#f5f5f7] text-[#0071e3]'}`}>
+                                {Icon ? <Icon size={28} strokeWidth={1.5} /> : <div style={{width: 28, height: 28}} />}
+                            </div>
+                            <div>
+                                <h3 className={`text-xl font-bold tracking-tight mb-1 ${dark ? 'text-white' : 'text-[#1d1d1f]'}`}>
+                                    {title}
+                                </h3>
+                                {subtitle && <p className={`text-sm font-medium mb-2 ${dark ? 'text-[#0071e3]' : 'text-[#0071e3]'}`}>{subtitle}</p>}
+                                <p className={`text-sm leading-relaxed ${dark ? 'text-[#a1a1a6]' : 'text-[#86868b]'}`}>
+                                    {desc}
+                                </p>
+                            </div>
+                        </div>
+                        <div className={`shrink-0 p-2 rounded-full transition-colors ${dark ? 'bg-gray-800 text-gray-400' : 'bg-gray-100 text-gray-400'}`}>
+                            {isOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+                        </div>
+                    </div>
+                    
+                    <div className={`grid transition-all duration-500 ease-in-out z-10 relative
+                        ${isOpen ? 'grid-rows-[1fr] mt-6 opacity-100' : 'grid-rows-[0fr] mt-0 opacity-0'}`}>
+                        <div className="overflow-hidden">
+                            <div className={`p-6 rounded-2xl ${dark ? 'bg-black/40 border border-gray-800' : 'bg-[#f5f5f7] border border-gray-200'}`}>
+                                <div className="flex items-center gap-2 mb-3">
+                                    <Target size={16} className={dark ? 'text-[#0071e3]' : 'text-[#0071e3]'} />
+                                    <h4 className={`text-xs font-bold uppercase tracking-widest ${dark ? 'text-[#0071e3]' : 'text-[#0071e3]'}`}>
+                                        Foresight Insight
+                                    </h4>
+                                </div>
+                                <p className={`text-sm leading-relaxed mb-4 ${dark ? 'text-gray-300' : 'text-[#1d1d1f]'}`}>
+                                    {insight}
+                                </p>
+                                <div className={`text-xs font-semibold uppercase tracking-widest pt-4 border-t ${dark ? 'border-gray-800 text-gray-500' : 'border-gray-300 text-gray-400'}`}>
+                                    Fonte: {source}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const globoInsights = [
+            {
+                icon: RefreshCw,
+                title: "O Padrão Modular",
+                desc: "9 em cada 10 jovens pretendem fazer outro curso além da graduação no próximo ano. O Microlearning venceu.",
+                insight: "A educação deixou de ser um evento único (a graduação) para se tornar uma assinatura vitalícia. Cursos livres e de idiomas online já dominam 43% das intenções, guiados pela urgência da Geração Z de 'aprender e aplicar hoje'.",
+                source: "Globo - Decisões e Influências (Onda 3, 2026)"
+            },
+            {
+                icon: Building2,
+                title: "A Volta do Presencial",
+                desc: "Cresce a intenção pelo presencial (47%), enquanto o EAD exclusivo cai para 21%.",
+                insight: "O pragmatismo financeiro ainda existe, mas o jovem percebeu o 'gap de networking'. 85% acreditam que a estrutura presencial dita a qualidade da experiência. O EAD barato sofre crise de reputação na formação de base.",
+                source: "Globo - Decisões e Influências (Onda 3, 2026)"
+            },
+            {
+                icon: Users,
+                title: "Marketing de Autoridade",
+                desc: "71% confiam em 'Especialistas de Carreira' e influenciadores digitais para escolher a instituição.",
+                insight: "O panfleto institucional morreu. Os jovens conhecem 8 marcas de faculdades, mas só consideram 2. A conversão final é decidida pela prova social de professores de nicho e autoridades de mercado que endossam a faculdade.",
+                source: "Globo - Decisões e Influências (Onda 3, 2026)"
+            }
+        ];
+
+        const nations = [
+            { icon: Globe2, title: "Estados Unidos", subtitle: "MIT, Stanford, Caltech", desc: "IA Aplicada, Computação Quântica, Aeroespacial.", insight: "Com o 'CHIPS Act' e investimentos maciços em reshoring, os EUA usam a engenharia de IA para reverter a dependência global de semicondutores e retomar a soberania de hardware.", source: "MIT Technology Review / NSF" },
+            { icon: Factory, title: "China", subtitle: "Tsinghua, Harbin Institute", desc: "Manufatura Avançada, Materiais, Transição Energética.", insight: "O domínio não é mais apenas de mão de obra barata. A China domina a engenharia de materiais para baterias de estado sólido e refino de terras raras, controlando o backbone da transição verde.", source: "International Energy Agency (IEA)" },
+            { icon: Microchip, title: "Alemanha", subtitle: "TU Munich, Fraunhofer", desc: "Indústria 5.0, Robótica Colaborativa, IoT Industrial.", insight: "Pioneira na Indústria 4.0, a Alemanha agora lidera a transição para a 5.0, inserindo o fator humano-cêntrico. Cobots (robôs colaborativos) são integrados às linhas de montagem sem grades de isolamento.", source: "Fraunhofer Institute" },
+            { icon: Leaf, title: "Suíça", subtitle: "ETH Zurich, EPFL", desc: "Bioengenharia, Engenharia Climática, Robótica.", insight: "Foco absoluto em sustentabilidade de alta precisão. O ecossistema suíço dita as regras globais de como projetar máquinas que capturam carbono direto da atmosfera em escala industrial.", source: "World Economic Forum" },
+            { icon: Network, title: "Singapura", subtitle: "NUS, NTU", desc: "Cidades Inteligentes, Sistemas Urbanos, Gêmeos Digitais.", insight: "Singapura possui o Gêmeo Digital mais avançado de um país inteiro. Engenheiros simulam desde rotas de tráfego de drones até o impacto do aumento do nível do mar em infraestruturas.", source: "Smart Nation Singapore" }
+        ];
+
+        const trends = [
+            { icon: BrainCircuit, title: "Design Generativo e IA", desc: "IA como parceira de cocriação estrutural.", insight: "Engenheiros agora parametrizam as leis da física e a IA gera milhares de opções de design. Peças aerospaciais estão ficando 40% mais leves mantendo a mesma resistência estrutural, imitando formas orgânicas (biomimética).", source: "Autodesk / McKinsey" },
+            { icon: Orbit, title: "Gêmeos Digitais Ubíquos", desc: "Simulação de fábricas, malhas e cidades inteiras.", insight: "Falhas são detectadas meses antes de acontecerem fisicamente. Manutenções preditivas em gêmeos digitais de turbinas eólicas ou linhas férreas reduzem o OPEX das indústrias em até 20%.", source: "Gartner" },
+            { icon: RefreshCw, title: "Circularidade Integrada", desc: "O design já nasce com o plano de desmonte.", insight: "O passivo ambiental de baterias de VEs exigiu uma nova engenharia. O 'fim de vida' não existe; componentes são engenheirados com códigos rastreáveis para extração química de lítio e cobalto.", source: "Ellen MacArthur Foundation" },
+            { icon: TestTube, title: "Biocomputação (Sinal Fraco)", desc: "Tecidos biológicos atrelados a circuitos.", insight: "A 'Inteligência Organoide' treina culturas de células cerebrais para computação. Pode resolver a insustentabilidade energética dos Data Centers de IA, já que o cérebro humano consome a energia de uma lâmpada fraca.", source: "Johns Hopkins University" }
+        ];
+
+        const careers = [
+            { icon: MonitorPlay, title: "Arquiteto de Gêmeos Digitais", subtitle: "Integração Físico-Virtual", desc: "Criação e manutenção de modelos de simulação em tempo real.", insight: "O profissional mais valorizado na infraestrutura. Define arquiteturas de dados que interligam sensores IoT físicos com modelos 3D em nuvem, garantindo a fidelidade da simulação.", source: "Forrester Research" },
+            { icon: Droplet, title: "Engenheiro de Resiliência Climática", subtitle: "Adaptação e Segurança", desc: "Adapta infraestruturas para eventos extremos.", insight: "Obras civis projetadas com séries históricas do século 20 estão colapsando. Este engenheiro usa IA preditiva climática para redesenhar pontes, redes de drenagem e barreiras físicas adaptáveis.", source: "IPCC / ASCE" },
+            { icon: Users, title: "Integração Humano-Máquina", subtitle: "Ergonomia 5.0", desc: "Segurança na interação entre operários, exoesqueletos e cobots.", insight: "Com a Indústria 5.0 priorizando as pessoas, este profissional foca em biometria e UX industrial, calibrando sensores para que máquinas reajam com segurança a falhas humanas no chão de fábrica.", source: "World Economic Forum" }
+        ];
+
+        const brazilOps = [
+            { icon: Zap, title: "Hub do Hidrogênio Verde", subtitle: "A Arábia Saudita Verde (Nordeste)", desc: "Produção global de H2V através de ventos e sol abundantes.", insight: "O Nordeste brasileiro (ex: Porto do Pecém) detém uma das energias renováveis mais baratas do mundo. Engenheiros químicos e eletricistas são demandados para projetar plantas de eletrólise e exportação de amônia para a UE.", source: "EPE / BloombergNEF" },
+            { icon: Target, title: "Apagão Qualitativo (Talento)", subtitle: "Foco CNI: 14M de Profissionais", desc: "Sobram diplomas, faltam skills digitais ágeis.", insight: "A indústria acende o alerta: o apagão de engenheiros não é numérico, é de qualificação. Precisamos de profissionais 'T-Shaped' que misturem engenharia tradicional com fluência em Python, metodologias ágeis e governança ESG.", source: "CNI / Observatório Nacional da Indústria" },
+            { icon: Building2, title: "Infraestrutura 4.0 (BIM)", subtitle: "Sanando o Déficit Estrutural", desc: "Saneamento, ferrovias e habitação modular.", insight: "Com trilhões em déficit de infraestrutura e pressão do Marco do Saneamento, a construção civil é forçada a se industrializar. Uso mandatório de BIM em obras públicas vira o motor de empregabilidade da Eng. Civil.", source: "Ministério da Infraestrutura / CBIC" }
+        ];
+
+        function App() {
+            return (
+                <div className="w-full bg-[#f5f5f7]">
+                    
+                    {/* HERO SECTION */}
+                    <header className="relative pt-24 pb-20 px-6 overflow-hidden">
+                        <div className="absolute inset-0 z-0">
+                            <div className="absolute inset-0 bg-gradient-to-b from-[#f5f5f7] via-transparent to-[#f5f5f7] z-10"></div>
+                            {/* Abstract Apple-like background shapes */}
+                            <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-blue-400 opacity-10 blur-[100px] rounded-full"></div>
+                            <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-purple-400 opacity-10 blur-[100px] rounded-full"></div>
+                        </div>
+                        
+                        <div className="max-w-4xl mx-auto relative z-10 text-center">
+                            <h2 className="text-[#0071e3] font-semibold tracking-widest uppercase text-xs md:text-sm mb-6">
+                                Relatório Executivo de Foresight
+                            </h2>
+                            <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-[#1d1d1f] mb-8 leading-[1.1]">
+                                O Futuro do Ensino <br/>& Engenharias 2026.
+                            </h1>
+                            <p className="text-xl md:text-2xl text-[#86868b] font-normal leading-relaxed max-w-3xl mx-auto">
+                                Do pragmatismo do jovem na escolha da graduação às mudanças tectônicas da <span className="text-[#1d1d1f] font-semibold">Indústria 5.0</span>. Dados crus e análises estratégicas.
+                            </p>
+                        </div>
+                    </header>
+
+                    {/* SEÇÃO 1: DADOS GLOBO (JORNADA DO ESTUDANTE) */}
+                    <section className="px-6 pb-24 max-w-7xl mx-auto relative z-10">
+                        <div className="mb-12 border-l-4 border-[#0071e3] pl-6">
+                            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-[#1d1d1f] mb-2">Visão do Estudante 2026</h2>
+                            <p className="text-[#86868b] text-lg">Pesquisa Exclusiva Globo: "Decisões e Influências (3ª Onda)"</p>
+                        </div>
+                        
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            {globoInsights.map((item, idx) => (
+                                <ExpandableCard key={idx} {...item} dark={false} />
+                            ))}
+                        </div>
+                    </section>
+
+                    {/* SEÇÃO 2: ENGENHARIAS DO FUTURO (DARK MODE) */}
+                    <section className="bg-[#0a0a0c] text-white pt-24 pb-32 px-6 rounded-t-[3rem] shadow-[0_-20px_50px_rgba(0,0,0,0.15)] relative overflow-hidden">
+                        
+                        {/* Dark Mode Background Effects */}
+                        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-600 opacity-5 blur-[150px] rounded-full pointer-events-none"></div>
+                        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-emerald-600 opacity-5 blur-[120px] rounded-full pointer-events-none"></div>
+
+                        <div className="max-w-7xl mx-auto relative z-10">
+                            
+                            <div className="text-center max-w-3xl mx-auto mb-20">
+                                <h2 className="text-[#0071e3] font-bold tracking-widest uppercase text-sm mb-4">Indústria 5.0 & Geopolítica</h2>
+                                <h3 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">A Era Ciberfísica.</h3>
+                                <p className="text-[#a1a1a6] text-xl leading-relaxed">
+                                    A liderança não é mais definida apenas por produção em massa, mas pela capacidade de integrar sistemas físicos, digitais e resiliência ambiental.
+                                </p>
+                            </div>
+
+                            {/* A Vanguarda Global */}
+                            <div className="mb-20">
+                                <h4 className="text-2xl font-semibold mb-8 flex items-center gap-3">
+                                    <Globe2 className="text-[#0071e3]" /> A Vanguarda Global
+                                </h4>
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                    {nations.map((item, idx) => (
+                                        <ExpandableCard key={idx} {...item} dark={true} />
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Megatendências & Sinais Fracos */}
+                            <div className="mb-20">
+                                <h4 className="text-2xl font-semibold mb-8 flex items-center gap-3">
+                                    <LineChart className="text-[#0071e3]" /> Megatendências & Sinais Fracos
+                                </h4>
+                                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                    {trends.map((item, idx) => (
+                                        <ExpandableCard key={idx} {...item} dark={true} />
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Carreiras 'T-Shaped' */}
+                            <div className="mb-20">
+                                <h4 className="text-2xl font-semibold mb-8 flex items-center gap-3">
+                                    <Briefcase className="text-[#0071e3]" /> As Novas Engenharias ('T-Shaped')
+                                </h4>
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    {careers.map((item, idx) => (
+                                        <ExpandableCard key={idx} {...item} dark={true} />
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* O Cenário Brasileiro */}
+                            <div className="mt-12 pt-16 border-t border-gray-800">
+                                <div className="mb-10 text-center max-w-3xl mx-auto">
+                                    <h4 className="text-3xl md:text-4xl font-bold mb-4">O Recorte Brasil</h4>
+                                    <p className="text-[#a1a1a6] text-lg">
+                                        Vantagens comparativas naturais imensas, travadas pelo Apagão Qualitativo. Onde o Brasil pode liderar?
+                                    </p>
+                                </div>
+                                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                                    {brazilOps.map((item, idx) => (
+                                        <ExpandableCard key={idx} {...item} dark={true} />
+                                    ))}
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
